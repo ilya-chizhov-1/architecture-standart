@@ -1,0 +1,152 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" version="29.2.5">
+  <diagram id="c4-component-rates" name="C4 Component - Передача ставок в кол-центр">
+    <mxGraphModel dx="1543" dy="1030" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;" value="&lt;b&gt;C4 Component Diagram: Передача ставок в кол-центр&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="500" x="500" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="abs-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0B4884;strokeWidth=2;dashed=1;verticalAlign=top;fontSize=11;" value="&lt;b&gt;АБС&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;[Software System]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="280" width="400" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="abs-client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;Десктоп-клиент&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: Delphi]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;UI для управления&lt;br&gt;ставками&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="100" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="abs-rates-module" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;Rates Module&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: PL-SQL]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;CRUD операции&lt;br&gt;со ставками&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="260" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="abs-kafka-publisher" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;Rates Publisher&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: Java]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Публикует изменения&lt;br&gt;ставок в Kafka&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="260" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="abs-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;Oracle DB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: Database]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Таблица RATES&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="100" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#CC5200;strokeWidth=2;dashed=1;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Kafka Cluster&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;[Software System]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="280" width="200" x="560" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka-topic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6600;strokeColor=#CC5200;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;rates-updates&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Topic]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;События изменения&lt;br&gt;ставок&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="590" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka-partitions" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Partitions: 3&lt;br&gt;Replication: 2&lt;br&gt;Retention: 7 days&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="140" x="590" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cc-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0B4884;strokeWidth=2;dashed=1;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Система кол-центра&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;[Software System]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="280" width="400" x="80" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cc-rates-consumer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;Rates Consumer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: Java]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Подписка на Kafka,&lt;br&gt;сохранение ставок&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="100" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="cc-rates-service" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;Rates Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: Java]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;API для получения&lt;br&gt;ставок&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="260" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="cc-ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;Rates UI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: React.js]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Интерфейс для&lt;br&gt;менеджеров&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="260" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="cc-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: Database]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Таблица rates&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="100" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="sftp-boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0B4884;strokeWidth=2;dashed=1;verticalAlign=top;fontSize=11;" value="&lt;b&gt;SFTP Exporter&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;[Software System]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="280" width="200" x="560" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="sftp-consumer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;Kafka Consumer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: Java]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Подписка на&lt;br&gt;rates-updates&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="590" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="sftp-file-generator" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;strokeColor=#5D8AB5;fontColor=#000000;fontSize=10;" value="&lt;b&gt;File Generator&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Component: Java]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Формирование&lt;br&gt;CSV/JSON файла&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="590" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="sftp-server" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;SFTP Server&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[External System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Хранение файлов&lt;br&gt;для партнёра&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="840" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="partner-system" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;Система партнёрского&lt;br&gt;кол-центра&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[External System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Загружает файлы&lt;br&gt;с SFTP&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="160" x="1040" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="person-bo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;Менеджер&lt;br&gt;бэк-офиса&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Person]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="100" x="100" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="person-cc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;Менеджер&lt;br&gt;кол-центра&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Person]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="100" x="280" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="person-partner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;Менеджер&lt;br&gt;партнёра&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Person]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="100" x="1070" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-bo-client" edge="1" parent="1" source="person-bo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;dashed=1;" target="abs-client" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-client-module" edge="1" parent="1" source="abs-client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="abs-rates-module" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-module-db" edge="1" parent="1" source="abs-rates-module" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="abs-db" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="230" />
+              <mxPoint x="160" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-module-publisher" edge="1" parent="1" source="abs-rates-module" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="abs-kafka-publisher" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;trigger&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-publisher-kafka" edge="1" parent="1" source="abs-kafka-publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FF6600;strokeWidth=2;endArrow=classic;endFill=1;" target="kafka-topic" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;publish&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="290" />
+              <mxPoint x="500" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-kafka-cc-consumer" edge="1" parent="1" source="kafka-topic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FF6600;strokeWidth=2;endArrow=classic;endFill=1;" target="cc-rates-consumer" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;subscribe&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="190" />
+              <mxPoint x="520" y="400" />
+              <mxPoint x="170" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-kafka-sftp-consumer" edge="1" parent="1" source="kafka-topic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FF6600;strokeWidth=2;endArrow=classic;endFill=1;" target="sftp-consumer" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;subscribe&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="380" />
+              <mxPoint x="660" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-cc-consumer-db" edge="1" parent="1" source="cc-rates-consumer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="cc-db" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-cc-service-db" edge="1" parent="1" source="cc-rates-service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="cc-db" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="510" />
+              <mxPoint x="240" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-cc-ui-service" edge="1" parent="1" source="cc-ui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="cc-rates-service" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;REST API&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-cc-ui" edge="1" parent="1" source="person-cc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;dashed=1;" target="cc-ui" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-sftp-consumer-gen" edge="1" parent="1" source="sftp-consumer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="sftp-file-generator" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-gen-sftp" edge="1" parent="1" source="sftp-file-generator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="sftp-server" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;SFTP upload&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="630" />
+              <mxPoint x="780" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-sftp-partner" edge="1" parent="1" source="sftp-server" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" target="partner-system" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;SFTP download&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-partner-system" edge="1" parent="1" source="person-partner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;dashed=1;" target="partner-system" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

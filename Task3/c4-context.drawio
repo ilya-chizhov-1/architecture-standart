@@ -1,0 +1,192 @@
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="Mozilla/5.0" version="22.1.0" etag="c4-context" type="device">
+  <diagram id="c4-context-diagram" name="C4 Context - Открытие депозитов MVP">
+    <mxGraphModel dx="1434" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Заголовок -->
+        <mxCell id="title" value="&lt;b&gt;C4 Context Diagram: Открытие депозитов онлайн (MVP)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="500" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== АКТОРЫ (PERSONS) ==================== -->
+        
+        <!-- Новый клиент -->
+        <mxCell id="person-new-client" value="&lt;b&gt;Новый клиент&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Person]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Хочет открыть депозит,&lt;br&gt;не является клиентом банка&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="160" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Существующий клиент -->
+        <mxCell id="person-client" value="&lt;b&gt;Существующий клиент&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Person]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Клиент банка, хочет&lt;br&gt;открыть депозит онлайн&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="280" width="160" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Менеджер кол-центра -->
+        <mxCell id="person-cc-manager" value="&lt;b&gt;Менеджер кол-центра&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Person]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Обрабатывает заявки&lt;br&gt;с сайта, звонит клиентам&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="440" width="160" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Менеджер бэк-офиса -->
+        <mxCell id="person-bo-manager" value="&lt;b&gt;Менеджер бэк-офиса&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Person]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Согласовывает ставки,&lt;br&gt;подтверждает депозиты&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="600" width="160" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== ВНУТРЕННИЕ СИСТЕМЫ (SOFTWARE SYSTEMS) ==================== -->
+        
+        <!-- Сайт -->
+        <mxCell id="system-site" value="&lt;b&gt;Сайт банка&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Software System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Отображает список депозитов&lt;br&gt;и принимает заявки от&lt;br&gt;новых клиентов&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="360" y="120" width="180" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Интернет-банк -->
+        <mxCell id="system-ibank" value="&lt;b&gt;Интернет-банк&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Software System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Отображает депозиты с&lt;br&gt;персональными ставками,&lt;br&gt;принимает заявки от клиентов&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="360" y="280" width="180" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Система кол-центра -->
+        <mxCell id="system-cc" value="&lt;b&gt;Система кол-центра&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Software System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Отображает заявки с сайта&lt;br&gt;для менеджеров кол-центра&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="360" y="440" width="180" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- АБС -->
+        <mxCell id="system-abs" value="&lt;b&gt;АБС&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Software System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Автоматизированная банковская&lt;br&gt;система. Управление ставками,&lt;br&gt;согласование, открытие депозитов&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="360" y="600" width="180" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== ВНЕШНИЕ СИСТЕМЫ ==================== -->
+        
+        <!-- СМС-шлюз -->
+        <mxCell id="system-sms" value="&lt;b&gt;СМС-шлюз&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[Software System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Отправка СМС-кодов&lt;br&gt;и уведомлений клиентам&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="280" width="160" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Телеком-оператор -->
+        <mxCell id="system-telecom" value="&lt;b&gt;Телеком-оператор&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;[External System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Внешний оператор&lt;br&gt;для доставки СМС&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="280" width="160" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== СВЯЗИ ==================== -->
+        
+        <!-- Новый клиент -> Сайт -->
+        <mxCell id="rel-newclient-site" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Просматривает ставки,&lt;br&gt;подаёт заявку&lt;br&gt;[HTTPS]&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;dashed=1;" edge="1" parent="1" source="person-new-client" target="system-site">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Существующий клиент -> Интернет-банк -->
+        <mxCell id="rel-client-ibank" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Просматривает ставки,&lt;br&gt;подаёт заявку, подтверждает СМС&lt;br&gt;[HTTPS]&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;dashed=1;" edge="1" parent="1" source="person-client" target="system-ibank">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Менеджер кол-центра -> Система кол-центра -->
+        <mxCell id="rel-ccmanager-cc" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Просматривает заявки,&lt;br&gt;звонит клиентам&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;dashed=1;" edge="1" parent="1" source="person-cc-manager" target="system-cc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Менеджер бэк-офиса -> АБС -->
+        <mxCell id="rel-bomanager-abs" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Согласовывает ставки,&lt;br&gt;подтверждает депозиты&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;dashed=1;" edge="1" parent="1" source="person-bo-manager" target="system-abs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Сайт -> Система кол-центра -->
+        <mxCell id="rel-site-cc" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Передаёт заявки&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="system-site" target="system-cc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="170" />
+              <mxPoint x="540" y="390" />
+              <mxPoint x="450" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Интернет-банк -> АБС -->
+        <mxCell id="rel-ibank-abs" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Отправляет заявки,&lt;br&gt;получает ставки&lt;br&gt;[Kafka]&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;startArrow=classic;startFill=1;" edge="1" parent="1" source="system-ibank" target="system-abs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="400" />
+              <mxPoint x="450" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Система кол-центра -> АБС -->
+        <mxCell id="rel-cc-abs" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Передаёт обращения&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="system-cc" target="system-abs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Интернет-банк -> СМС-шлюз -->
+        <mxCell id="rel-ibank-sms" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Запрос СМС-кода&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="system-ibank" target="system-sms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- АБС -> СМС-шлюз -->
+        <mxCell id="rel-abs-sms" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Отправка уведомлений&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="system-abs" target="system-sms">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="650" />
+              <mxPoint x="560" y="410" />
+              <mxPoint x="640" y="410" />
+              <mxPoint x="640" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- СМС-шлюз -> Телеком-оператор -->
+        <mxCell id="rel-sms-telecom" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;Отправка СМС&lt;br&gt;[API]&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#707070;strokeWidth=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="system-sms" target="system-telecom">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== ЛЕГЕНДА ==================== -->
+        <mxCell id="legend-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#E5E7EB;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="100" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="105" width="80" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-person" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="135" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-person-text" value="Person (пользователь)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="135" width="150" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-system" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="165" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-system-text" value="Software System (внутренняя)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="165" width="180" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-external" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="195" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-external-text" value="External System (внешняя)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="195" width="180" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-rel" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1;strokeColor=#707070;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1070" y="235" as="sourcePoint" />
+            <mxPoint x="1100" y="235" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-rel-text" value="Взаимодействие" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="225" width="100" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-rel-dashed" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1;strokeColor=#707070;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1070" y="260" as="sourcePoint" />
+            <mxPoint x="1100" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-rel-dashed-text" value="Использует" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="250" width="100" height="20" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

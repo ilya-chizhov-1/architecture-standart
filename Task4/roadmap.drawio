@@ -10,8 +10,8 @@
         <mxCell id="subtitle-mvp" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#1168BD;" value="&lt;b&gt;MVP: Передача ставок в кол-центр (6 месяцев)&lt;/b&gt;" vertex="1">
           <mxGeometry height="30" width="400" x="40" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle-target" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#438DD5;" value="&lt;b&gt;Целевое решение: Открытие депозитов онлайн (год)&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="450" x="40" y="530" as="geometry" />
+        <mxCell id="subtitle-target" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#438DD5;" value="&lt;b&gt;MVP депозитов (6 мес) → Целевое решение: полная автоматизация (год)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="600" x="40" y="530" as="geometry" />
         </mxCell>
         <mxCell id="month-header" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#E5E7EB;" value="" vertex="1">
           <mxGeometry height="30" width="1500" x="200" y="110" as="geometry" />
@@ -60,6 +60,15 @@
         </mxCell>
         <mxCell id="mvp-label" parent="1" style="text;html=1;strokeColor=none;fillColor=#FF6600;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#FFFFFF;" value="&lt;b&gt;MVP&lt;br&gt;Ставки&lt;/b&gt;" vertex="1">
           <mxGeometry height="30" width="60" x="920" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="mvp-deposits-line" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#10B981;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="950" y="900" as="sourcePoint" />
+            <mxPoint x="950" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvp-deposits-label" parent="1" style="text;html=1;strokeColor=none;fillColor=#10B981;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#FFFFFF;" value="&lt;b&gt;MVP&lt;br&gt;Депозиты&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="915" y="535" as="geometry" />
         </mxCell>
         <mxCell id="target-line" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#1168BD;dashed=1;" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
@@ -124,22 +133,28 @@
         <mxCell id="row-test2" parent="1" style="text;html=1;strokeColor=none;fillColor=#E8F4FD;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" value="&lt;b&gt;Тестирование&lt;/b&gt;" vertex="1">
           <mxGeometry height="50" width="150" x="40" y="810" as="geometry" />
         </mxCell>
-        <mxCell id="ibank-ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#FFFFFF;fontSize=10;" value="UI списка депозитов и подачи заявки" vertex="1">
-          <mxGeometry height="40" width="250" x="1200" y="575" as="geometry" />
-        </mxCell>
         <mxCell id="deposit-dev" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=10;" value="Разработка микросервиса депозитов" vertex="1">
-          <mxGeometry height="40" width="370" x="950" y="635" as="geometry" />
+          <mxGeometry height="40" width="370" x="200" y="635" as="geometry" />
         </mxCell>
         <mxCell id="deposit-kafka" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=10;" value="Интеграция с Kafka и АБС" vertex="1">
-          <mxGeometry height="40" width="250" x="1325" y="635" as="geometry" />
+          <mxGeometry height="40" width="250" x="575" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="ibank-ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#FFFFFF;fontSize=10;" value="UI списка депозитов и подачи заявки" vertex="1">
+          <mxGeometry height="40" width="250" x="575" y="575" as="geometry" />
         </mxCell>
         <mxCell id="sms-dev" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#FFFFFF;fontSize=10;" value="Разработка SMS Service" vertex="1">
-          <mxGeometry height="40" width="250" x="1075" y="695" as="geometry" />
+          <mxGeometry height="40" width="250" x="325" y="695" as="geometry" />
         </mxCell>
         <mxCell id="site-form" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;fontColor=#FFFFFF;fontSize=10;" value="Форма заявки на депозит" vertex="1">
-          <mxGeometry height="40" width="250" x="1200" y="755" as="geometry" />
+          <mxGeometry height="40" width="250" x="450" y="755" as="geometry" />
         </mxCell>
-        <mxCell id="test-target" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#10B981;strokeColor=#059669;fontColor=#FFFFFF;fontSize=10;" value="E2E тестирование" vertex="1">
+        <mxCell id="test-deposits" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#10B981;strokeColor=#059669;fontColor=#FFFFFF;fontSize=10;" value="Интеграционное тестирование MVP депозитов" vertex="1">
+          <mxGeometry height="40" width="180" x="700" y="815" as="geometry" />
+        </mxCell>
+        <mxCell id="target-automation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=10;" value="Автоматизация (без бэк-офиса)" vertex="1">
+          <mxGeometry height="40" width="370" x="950" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="test-target" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#10B981;strokeColor=#059669;fontColor=#FFFFFF;fontSize=10;" value="E2E тестирование целевого решения" vertex="1">
           <mxGeometry height="40" width="245" x="1450" y="815" as="geometry" />
         </mxCell>
         <mxCell id="dep-abs-kafka" edge="1" parent="1" source="abs-publisher" style="endArrow=classic;html=1;rounded=0;strokeWidth=1;strokeColor=#707070;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="kafka-topic-task" value="">
